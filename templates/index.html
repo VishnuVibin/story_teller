@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llama AI Audio Story Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Minimal CSS for readability */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2ff; color: #1f2937; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        h1 { color: #5B21B6; text-align: center; margin-bottom: 30px; font-size: 2em; }
+        .form-group { margin-bottom: 25px; text-align: center; border: 2px dashed #ddd; padding: 20px; border-radius: 8px; }
+        input[type="file"], button { padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1em; margin: 5px; }
+        button { background-color: #5B21B6; color: white; cursor: pointer; transition: background-color 0.3s; border: none; }
+        button:hover { background-color: #4C1D95; }
+        .result-box { margin-top: 30px; padding: 25px; border-top: 3px solid #5B21B6; background-color: #f9f6ff; border-radius: 8px; }
+        .image-display { max-width: 100%; height: auto; border-radius: 6px; margin-top: 15px; border: 1px solid #ddd; }
+        .story-text { background-color: #E0BBFF; padding: 20px; border-radius: 6px; margin-top: 15px; font-style: italic; line-height: 1.6; font-size: 1.1em; }
+        .error { color: #dc2626; font-weight: bold; background-color: #fee2e2; padding: 10px; border-radius: 5px; text-align: center; }
+        .loading { color: #5B21B6; font-weight: bold; display: none; margin-top: 15px; }
+        audio { width: 100%; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Llama Story & Voice Generator</h1>
+
+        {% if error %}
+            <p class="error">Error: {{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="form-group" onsubmit="document.getElementById('loading-message').style.display='block'; this.querySelector('button').disabled=true;">
+            <input type="file" name="file" accept="image/png, image/jpeg" required>
+            <button type="submit">Generate Story & Audio</button>
+            <p id="loading-message" class="loading">Processing image and generating content... this may take a moment (Llama model is running).</p>
+        </form>
+
+        {% if story_text %}
+            <div class="result-box">
+                <h2>Generated Result</h2>
+                
+                {% if image_url %}
+                    <p><strong>Uploaded Image:</strong></p>
+                    <img src="{{ image_url }}" class="image-display" alt="Uploaded Image">
+                {% endif %}
+
+                <p><strong>AI-Generated Story (Llama):</strong></p>
+                <div class="story-text">
+                    {{ story_text }}
+                </div>
+
+                {% if audio_url %}
+                    <p><strong>Narrated Audio:</strong></p>
+                    <audio controls autoplay>
+                        <source src="{{ audio_url }}" type="audio/mp3">
+                        Your browser does not support the audio element.
+                    </audio>
+                {% else %}
+                    <p class="error">Audio generation failed.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

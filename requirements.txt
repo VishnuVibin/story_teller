@@ -1,0 +1,5 @@
+flask
+together
+gTTS
+Pillow
+python-dotenv
